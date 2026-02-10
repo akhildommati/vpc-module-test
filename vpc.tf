@@ -1,5 +1,7 @@
 module "vpc" {
-  source              = "../terraform-aws-vpc"
+  #source              = "../terraform-aws-vpc"
+  source = "git::https://github.com/akhildommati/terraform-aws-vpc.git?ref=main" # we can also use git source for module
+# after changing the source to git, we need to run terraform init again to download the module from git
   project_name        =var.project_name
   environment         = var.environment
   vpc_cidr            = var.vpc_cidr
